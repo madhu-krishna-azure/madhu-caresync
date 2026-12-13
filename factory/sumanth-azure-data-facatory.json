@@ -1,0 +1,16 @@
+{
+	"name": "sumanth-azure-data-facatory",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "2e7b1300-f982-46ea-8af7-7062ae800a63",
+		"tenantId": "e09e26c2-5b72-4b64-a922-491429c6c066"
+	}
+}
