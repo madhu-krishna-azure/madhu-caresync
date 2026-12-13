@@ -1,23 +1,17 @@
 {
 	"name": "ls_AzureSqlDatabase",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
 	"properties": {
 		"annotations": [],
 		"type": "AzureSqlDatabase",
 		"typeProperties": {
-			"server": "caresync-server-madhu.database.windows.net",
-			"database": "sql-db-caresync",
+			"server": "sumanth-server.database.windows.net",
+			"database": "sumanth-sql-database",
 			"encrypt": "mandatory",
 			"trustServerCertificate": false,
 			"authenticationType": "SQL",
-			"userName": "madhu-serveradmin",
-			"password": {
-				"type": "AzureKeyVaultSecret",
-				"store": {
-					"referenceName": "ls_keyvault",
-					"type": "LinkedServiceReference"
-				},
-				"secretName": "metadata-db-password"
-			}
+			"userName": "sumanth-server-admin",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQDY1NEJFMDk3LTQyOEQtNEU0MC1CMzc5LTAxMUZENUYzQjhDMV81N2NlMmI2NS1hZTUyLTQ1ZmUtOWU1OS0wN2U1ODUwNmRmNzAiDQp9"
 		}
 	}
 }
