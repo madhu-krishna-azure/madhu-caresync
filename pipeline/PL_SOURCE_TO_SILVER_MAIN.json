@@ -66,7 +66,7 @@
 								"waitOnCompletion": true,
 								"parameters": {
 									"table_id": {
-										"value": "@variables('table_id')",
+										"value": "@item().table_id",
 										"type": "Expression"
 									}
 								}
