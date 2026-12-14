@@ -150,7 +150,8 @@
 						"table_name": {
 							"value": "@activity('Read Table Details').output.firstRow.silver_table_name",
 							"type": "Expression"
-						}
+						},
+						"source_system": "@activity('Read Table Details').output.firstRow.source_system"
 					}
 				},
 				"linkedServiceName": {
@@ -180,10 +181,6 @@
 				"typeProperties": {
 					"notebookPath": "/sumanth-caresync-repo/madhu-caresync-adb/BRONZE_TO_SILVER",
 					"baseParameters": {
-						"source_system": {
-							"value": "@activity('Read Table Details').output.firstRow.source_system",
-							"type": "Expression"
-						},
 						"landing_timestamp": {
 							"value": "@variables('start_time')",
 							"type": "Expression"
