@@ -229,7 +229,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "Update ctrl.audit_log \nset status='SUCCESS' , end_time= SYSUTCDATETIME() , records_written=@{activity('Bronze_to_silver').output.record_count}\nwhere adf_run_id= '@{pipeline().parameters.adf_run_id}' and table_id=@{pipeline().parameters.table_id}\n\nUPDATE ctrl.audit_log\nSET status = 'SUCCESS',\n    end_time = SYSUTCDATETIME(),\n    records_written = @{activity('Bronze_to_silver').output.runOutput.record_count}\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}'\n  AND table_id = @{pipeline().parameters.table_id};\n\n@{if(equals(activity('Read Table Details').output.firstRow.load_type, 'MERGE'), concat('UPDATE ctrl.watermark SET watermark_value = ''', activity('Bronze_to_silver').output.runOutput.watermark_updated, ''', last_updated_timestamp = SYSUTCDATETIME() WHERE table_id = ', string(pipeline().parameters.table_id), ';'), 'SELECT 1;')}",
+								"value": "UPDATE ctrl.audit_log\nSET status = 'SUCCESS',\n    end_time = SYSUTCDATETIME(),\n    records_written = @{activity('Bronze_to_silver').output.runOutput.record_count}\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}'\n  AND table_id = @{pipeline().parameters.table_id};\n\n@{if(equals(activity('Read Table Details').output.firstRow.load_type, 'MERGE'), concat('UPDATE ctrl.watermark SET watermark_value = ''', activity('Bronze_to_silver').output.runOutput.watermark_updated, ''', last_updated_timestamp = SYSUTCDATETIME() WHERE table_id = ', string(pipeline().parameters.table_id), ';'), 'SELECT 1;')}",
 								"type": "Expression"
 							}
 						}
