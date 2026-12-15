@@ -145,7 +145,10 @@
 							"value": "@activity('Read Table Details').output.firstRow.bronze_table_name",
 							"type": "Expression"
 						},
-						"source_system": "@activity('Read Table Details').output.firstRow.source_system"
+						"source_system": {
+							"value": "@activity('Read Table Details').output.firstRow.source_system",
+							"type": "Expression"
+						}
 					}
 				},
 				"linkedServiceName": {
@@ -180,11 +183,11 @@
 							"type": "Expression"
 						},
 						"table_name": {
-							"value": "@activity('Read Table Details').output.firstRow.bronze_table_name",
+							"value": "@activity('Read Table Details').output.firstRow.silver_table_name",
 							"type": "Expression"
 						},
 						"merge_keys ": {
-							"value": "@activity('Read Table Details').output.firstRow.merge_keys",
+							"value": "@coalesce(activity('Read Table Details').output.firstRow.merge_keys,'')",
 							"type": "Expression"
 						},
 						"load_type": {
