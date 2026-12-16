@@ -4,7 +4,7 @@
 		"annotations": [],
 		"type": "AzureBlobFS",
 		"typeProperties": {
-			"url": "https://madhuadlscaresync.dfs.core.windows.net/"
+			"url": "https://sumanthadlsgen2blob.dfs.core.windows.net/"
 		}
 	}
 }
