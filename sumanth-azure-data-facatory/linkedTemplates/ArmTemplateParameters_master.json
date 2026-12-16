@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "sumanth-azure-data-facatory"
+		},
+		"AzureDatabricks1_accessToken": {
+			"value": ""
+		},
+		"ls_AzureSqlDatabase_password": {
+			"value": ""
+		},
+		"ls_postgresql_password": {
+			"value": ""
+		},
+		"AzureDatabricks1_properties_typeProperties_existingClusterId": {
+			"value": "1213-143457-jga03923"
+		},
+		"ls_AzureSqlDatabase_properties_typeProperties_server": {
+			"value": "sumanth-server.database.windows.net"
+		},
+		"ls_AzureSqlDatabase_properties_typeProperties_database": {
+			"value": "sumanth-sql-database"
+		},
+		"ls_AzureSqlDatabase_properties_typeProperties_userName": {
+			"value": "sumanth-server-admin"
+		},
+		"ls_adls_properties_typeProperties_url": {
+			"value": "https://sumanthadlsgen2blob.dfs.core.windows.net/"
+		},
+		"ls_postgresql_properties_typeProperties_server": {
+			"value": "ep-icy-bird-be365pdh-pooler.c-9.us-east-2.aws.neon.tech"
+		},
+		"ls_postgresql_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"ls_postgresql_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
