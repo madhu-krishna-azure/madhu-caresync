@@ -355,7 +355,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "UPDATE ctrl.watermark SET watermark_value =  @{activity('Bronze_to_silver').output.runOutput.watermark_updated}, last_updated_timestamp = SYSUTCDATETIME() WHERE table_id = @{pipeline().parameters.table_id};",
+											"value": "UPDATE ctrl.watermark\nSET watermark_value = '@{activity('Bronze_to_silver').output.runOutput.watermark_updated}',\n    last_updated_timestamp = SYSUTCDATETIME()\nWHERE table_id = @{pipeline().parameters.table_id};",
 											"type": "Expression"
 										}
 									}
