@@ -430,7 +430,7 @@
 											"referenceName": "CSV_DS",
 											"type": "DatasetReference",
 											"parameters": {
-												"container": " source",
+												"container": "source",
 												"folder": {
 													"value": "@activity('Read Table Details').output.firstRow.source_path",
 													"type": "Expression"
