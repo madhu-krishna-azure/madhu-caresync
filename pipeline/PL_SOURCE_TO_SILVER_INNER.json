@@ -53,7 +53,7 @@
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
-						"activity": "Switch1",
+						"activity": "check source system",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -300,7 +300,7 @@
 				}
 			},
 			{
-				"name": "Switch1",
+				"name": "check source system",
 				"type": "Switch",
 				"dependsOn": [
 					{
@@ -312,9 +312,13 @@
 				],
 				"userProperties": [],
 				"typeProperties": {
+					"on": {
+						"value": "@activity('Read Table Details').output.firstRow.source_system",
+						"type": "Expression"
+					},
 					"cases": [
 						{
-							"value": "Case1",
+							"value": "neon_postgres",
 							"activities": [
 								{
 									"name": "Source to landing injestion",
@@ -379,7 +383,7 @@
 							]
 						},
 						{
-							"value": "Case2",
+							"value": "adls_csv",
 							"activities": [
 								{
 									"name": "Source to landing injestion_csv",
@@ -387,7 +391,7 @@
 									"dependsOn": [],
 									"policy": {
 										"timeout": "0.12:00:00",
-										"retry": 0,
+										"retry": 2,
 										"retryIntervalInSeconds": 30,
 										"secureOutput": false,
 										"secureInput": false
@@ -398,19 +402,21 @@
 											"type": "BinarySource",
 											"storeSettings": {
 												"type": "AzureBlobFSReadSettings",
-												"recursive": true
+												"recursive": false,
+												"modifiedDatetimeStart": {
+													"value": "@variables('watermark_value')",
+													"type": "Expression"
+												},
+												"deleteFilesAfterCompletion": false
 											},
 											"formatSettings": {
 												"type": "BinaryReadSettings"
 											}
 										},
 										"sink": {
-											"type": "ParquetSink",
+											"type": "BinarySink",
 											"storeSettings": {
 												"type": "AzureBlobFSWriteSettings"
-											},
-											"formatSettings": {
-												"type": "ParquetWriteSettings"
 											}
 										},
 										"enableStaging": false
@@ -420,16 +426,20 @@
 											"referenceName": "CSV_DS",
 											"type": "DatasetReference",
 											"parameters": {
-												"container": " source"
+												"container": " source",
+												"folder": {
+													"value": "@activity('Read Table Details').output.firstRow.source_path",
+													"type": "Expression"
+												}
 											}
 										}
 									],
 									"outputs": [
 										{
-											"referenceName": "DS_adls_parquet",
+											"referenceName": "CSV_DS",
 											"type": "DatasetReference",
 											"parameters": {
-												"container": "adls_csv",
+												"container": "landing",
 												"folder": {
 													"value": "@concat(activity('Read Table Details').output.firstRow.source_system, '/', activity('Read Table Details').output.firstRow.source_table_name, '/' , variables('start_time'))",
 													"type": "Expression"
