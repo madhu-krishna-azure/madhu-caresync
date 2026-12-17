@@ -81,6 +81,10 @@
 						"source_system": {
 							"value": "@activity('Read Table Details').output.firstRow.source_system",
 							"type": "Expression"
+						},
+						"source_file_format": {
+							"value": "@activity('Read Table Details').output.firstRow.source_file_format",
+							"type": "Expression"
 						}
 					}
 				},
