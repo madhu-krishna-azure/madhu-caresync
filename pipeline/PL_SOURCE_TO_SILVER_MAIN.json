@@ -147,6 +147,23 @@
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
 							}
+						},
+						{
+							"name": "Inner pipeline failed",
+							"type": "Fail",
+							"dependsOn": [
+								{
+									"activity": "pl Ingest from source to silver inner",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "inner pipeline failed",
+								"errorCode": "400"
+							}
 						}
 					]
 				}
